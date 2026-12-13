@@ -501,8 +501,22 @@
     }
 
     @media (max-width: 640px) {
-      .header-call span {
-        display: none;
+      .header-inner {
+        flex-wrap: wrap;
+        padding: 8px 0;
+        row-gap: 8px;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .header-call {
+        padding: 7px 10px;
+        font-size: 10.5px;
+      }
+      .mobile-direct-menu-btn {
+        padding: 7px 11px;
+        font-size: 11px;
       }
       .coca-perspective-viewport {
         height: 455px;
@@ -547,10 +561,10 @@
         <a href="#story">Our Story</a>
       </nav>
 
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <a href="tel:+918096787676" class="header-call" title="Call Prop Mr Rajesh at MilkShake Factory Khammam" aria-label="Call MilkShake Factory">
+      <div class="header-actions flex items-center gap-1.5 sm:gap-2">
+        <a href="tel:+918096787676" class="header-call" title="Call on this number: 080967 87676" aria-label="Call on this number 080967 87676">
           <i class="fa-solid fa-phone text-[#d47732]"></i>
-          <span>080967 87676</span>
+          <span>Call: 080967 87676</span>
         </a>
         <a href="#menu" class="mobile-direct-menu-btn" aria-label="Jump to Unlimited Menu">
           <i class="fa-solid fa-utensils text-[#e5a466]"></i>
@@ -2099,8 +2113,21 @@
 
       initReviewEngine();
 
-      // Smooth scroll reveal animation for sections (GPU-accelerated, zero layout shift)
-      const revealTargets = document.querySelectorAll("section:not(.front-video-showcase)");
+      // Guaranteed smooth scroll to #menu items on both mobile and PC (accounts for live sticky header height)
+      document.querySelectorAll('a[href="#menu"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const menuTarget = document.getElementById("menu");
+          if (!menuTarget) return;
+          e.preventDefault();
+          const headerEl = document.getElementById("top-header");
+          const offset = (headerEl ? headerEl.offsetHeight : 76) + 12;
+          const topY = menuTarget.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top: Math.max(0, topY), behavior: "smooth" });
+        });
+      });
+
+      // Smooth scroll reveal animation for sections (never hides the tall #culinary-worlds menu section on mobile)
+      const revealTargets = document.querySelectorAll("section:not(.front-video-showcase):not(#culinary-worlds)");
       if ("IntersectionObserver" in window && revealTargets.length) {
         const revealObserver = new IntersectionObserver((entries, obs) => {
           entries.forEach((entry) => {
@@ -2109,7 +2136,7 @@
               obs.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.06, rootMargin: "0px 0px -24px 0px" });
+        }, { threshold: 0.01, rootMargin: "0px 0px -10px 0px" });
 
         revealTargets.forEach((sec) => {
           sec.classList.add("smooth-reveal");
