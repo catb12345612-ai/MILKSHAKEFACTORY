@@ -31,7 +31,20 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 76px;
       -webkit-font-smoothing: antialiased;
+    }
+
+    .smooth-reveal {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .smooth-reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
     }
 
     body {
@@ -198,29 +211,25 @@
       color: #fff;
     }
 
-    .mobile-menu-btn {
+    .mobile-direct-menu-btn {
       display: none;
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
-      border: 1px solid rgba(212, 119, 50, 0.55);
-      background: rgba(212, 119, 50, 0.16);
-      color: inherit;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 119, 50, 0.65);
+      background: rgba(212, 119, 50, 0.18);
+      color: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .mobile-nav-drawer {
-      display: none;
-      background: rgba(28, 16, 11, 0.98);
-      color: #fff8ee;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 14px 20px 18px;
-    }
-
-    .mobile-nav-drawer.is-open {
-      display: block;
+    .mobile-direct-menu-btn:hover {
+      background: var(--caramel);
+      color: #fff;
     }
 
     /* ==========================================================================
@@ -486,7 +495,7 @@
       .main-nav {
         display: none;
       }
-      .mobile-menu-btn {
+      .mobile-direct-menu-btn {
         display: inline-flex;
       }
     }
@@ -533,40 +542,29 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="#home">3D Intro</a>
-        <a href="#coca-3d-stage">3D Stage</a>
-        <a href="#making-process">Making Process</a>
         <a href="#menu">Unlimited Menu</a>
         <a href="#store">Mamata Road Store</a>
         <a href="#story">Our Story</a>
-        <a href="#reviews" class="text-[#e5a466]">5★ Review Engine</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <a href="tel:+918096787676" class="header-call" title="Call Prop Mr Rajesh at MilkShake Factory Khammam">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <a href="tel:+918096787676" class="header-call" title="Call Prop Mr Rajesh at MilkShake Factory Khammam" aria-label="Call MilkShake Factory">
           <i class="fa-solid fa-phone text-[#d47732]"></i>
           <span>080967 87676</span>
         </a>
-        <a href="#reviews" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#d47732] text-white text-[11px] font-bold tracking-wide hover:bg-[#b86122] transition">
+        <a href="#menu" class="mobile-direct-menu-btn" aria-label="Jump to Unlimited Menu">
+          <i class="fa-solid fa-utensils text-[#e5a466]"></i>
+          <span>Menu</span>
+        </a>
+        <button
+          type="button"
+          id="header-direct-review-btn"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-[#d47732] text-white text-[11px] font-bold tracking-wide hover:bg-[#b86122] transition cursor-pointer whitespace-nowrap"
+          title="Tap once to copy a unique 5★ review and open Google Reviews"
+        >
           <i class="fa-solid fa-star text-yellow-200"></i>
           <span>5★ Review</span>
-        </a>
-        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
-          <i class="fa-solid fa-bars"></i>
         </button>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
-      <div class="flex flex-col gap-3 text-sm font-bold">
-        <a href="#home" class="mobile-nav-link py-1 hover:text-[#d47732]">3D Logo Intro &amp; Milkshake Video</a>
-        <a href="#coca-3d-stage" class="mobile-nav-link py-1 hover:text-[#d47732]">5-Dish 3D Video Coverflow</a>
-        <a href="#making-process" class="mobile-nav-link py-1 hover:text-[#d47732]">4-Dish Real Making Process</a>
-        <a href="#menu" class="mobile-nav-link py-1 hover:text-[#d47732]">Unlimited Food Menu</a>
-        <a href="#store" class="mobile-nav-link py-1 hover:text-[#d47732]">Mamata Road Store (Prop Mr Rajesh)</a>
-        <a href="#story" class="mobile-nav-link py-1 hover:text-[#d47732]">Parlor Craft &amp; Story</a>
-        <a href="#reviews" class="mobile-nav-link py-1 text-[#e5a466]">1-Tap 5★ Google Review Engine</a>
       </div>
     </div>
   </header>
@@ -587,22 +585,24 @@
         <video
           id="cinema-ambient-bg-video"
           class="hero-ambient-backdrop"
-          poster="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/four-different-cocktail-smoothies-with-milky-cream-top-9gpjkPIX8lg5TmQdwfg8uB2KA33Tm6.jpg"
+          src="./3D_logo_pop-out_animation_ce4488d2_1080p.mp4"
           autoplay
           muted
           loop
           playsinline
+          webkit-playsinline="true"
           preload="auto"
         ></video>
 
         <video
           id="cinema-video-el"
           class="hero-cinema-video"
-          poster="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/four-different-cocktail-smoothies-with-milky-cream-top-9gpjkPIX8lg5TmQdwfg8uB2KA33Tm6.jpg"
+          src="./3D_logo_pop-out_animation_ce4488d2_1080p.mp4"
           autoplay
           muted
           loop
           playsinline
+          webkit-playsinline="true"
           preload="auto"
         ></video>
       </div>
@@ -1107,11 +1107,9 @@
         <div>
           <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#e5a466]">QUICK LINKS</span>
           <div class="mt-2 grid grid-cols-2 gap-2 text-xs font-bold">
-            <a href="#home" class="hover:text-[#d47732]">3D Logo &amp; Hero</a>
-            <a href="#coca-3d-stage" class="hover:text-[#d47732]">3D Stage (5)</a>
-            <a href="#making-process" class="hover:text-[#d47732]">Making Process</a>
             <a href="#menu" class="hover:text-[#d47732]">Unlimited Menu</a>
             <a href="#store" class="hover:text-[#d47732]">Mamata Road Store</a>
+            <a href="#story" class="hover:text-[#d47732]">Our Story</a>
             <a href="#reviews" class="text-[#e5a466] hover:underline">5★ Google Review</a>
           </div>
         </div>
@@ -1172,16 +1170,19 @@
 
       [cinemaVid, ambientVid].forEach((vid) => {
         if (!vid) return;
-        if (vid.getAttribute("data-active-src") !== targetSrc) {
-          vid.setAttribute("data-active-src", targetSrc);
+        vid.muted = true;
+        vid.loop = true;
+        const currentAttr = vid.getAttribute("src");
+        if (currentAttr !== targetSrc) {
           vid.src = targetSrc;
         }
-        vid.loop = true;
         if (restart && vid.readyState >= 1) {
           vid.currentTime = 0;
         }
-        const p = vid.play();
-        if (p && typeof p.catch === "function") p.catch(() => {});
+        if (vid.paused) {
+          const p = vid.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        }
       });
     }
 
@@ -1954,20 +1955,27 @@
         });
       });
 
-      const reviewBtn = document.getElementById("one-tap-google-review-btn");
       const toastEl = document.getElementById("review-status-toast");
+      const triggerOneTapGoogleReview = async () => {
+        const reviewNote = generateHiddenReviewText(selectedReviewVibe);
+        await copyTextSafely(reviewNote);
+        if (toastEl) {
+          toastEl.textContent = "✓ Unique 5★ review copied! Paste directly on Google Reviews...";
+        }
+        const win = window.open(GOOGLE_REVIEW_URL, "_blank", "noopener,noreferrer");
+        if (!win) {
+          window.location.href = GOOGLE_REVIEW_URL;
+        }
+      };
+
+      const reviewBtn = document.getElementById("one-tap-google-review-btn");
       if (reviewBtn) {
-        reviewBtn.addEventListener("click", async () => {
-          const reviewNote = generateHiddenReviewText(selectedReviewVibe);
-          await copyTextSafely(reviewNote);
-          if (toastEl) {
-            toastEl.textContent = "✓ Unique 5★ review copied! Paste directly on Google Reviews...";
-          }
-          const win = window.open(GOOGLE_REVIEW_URL, "_blank", "noopener,noreferrer");
-          if (!win) {
-            window.location.href = GOOGLE_REVIEW_URL;
-          }
-        });
+        reviewBtn.addEventListener("click", triggerOneTapGoogleReview);
+      }
+
+      const headerReviewBtn = document.getElementById("header-direct-review-btn");
+      if (headerReviewBtn) {
+        headerReviewBtn.addEventListener("click", triggerOneTapGoogleReview);
       }
     }
 
@@ -2091,14 +2099,21 @@
 
       initReviewEngine();
 
-      const mobBtn = document.getElementById("mobile-menu-toggle");
-      const mobDrawer = document.getElementById("mobile-nav-drawer");
-      if (mobBtn && mobDrawer) {
-        mobBtn.addEventListener("click", () => {
-          mobDrawer.classList.toggle("is-open");
-        });
-        mobDrawer.querySelectorAll(".mobile-nav-link").forEach((link) => {
-          link.addEventListener("click", () => mobDrawer.classList.remove("is-open"));
+      // Smooth scroll reveal animation for sections (GPU-accelerated, zero layout shift)
+      const revealTargets = document.querySelectorAll("section:not(.front-video-showcase)");
+      if ("IntersectionObserver" in window && revealTargets.length) {
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: "0px 0px -24px 0px" });
+
+        revealTargets.forEach((sec) => {
+          sec.classList.add("smooth-reveal");
+          revealObserver.observe(sec);
         });
       }
 
